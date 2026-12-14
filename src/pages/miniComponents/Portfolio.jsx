@@ -60,8 +60,8 @@ const Portfolio = () => {
       ) : (
         <>
           {/* ===== PROJECT GRID ===== */}
-          
-{(viewAll ? projects : projects.slice(0, 9)).map((project, i) => {
+          <BentoGrid className="max-w-7xl mx-auto ">
+            {(viewAll ? projects : projects.slice(0, 9)).map((project, i) => {
               const isDraft = project.deployed === "No";
 
               return (
@@ -114,7 +114,7 @@ const Portfolio = () => {
                 />
               );
             })}
-
+      </BentoGrid>
           {/* ===== SHOW MORE BUTTON ===== */}
           {projects.length > 9 && (
             <div className="w-full flex justify-center mt-14">
