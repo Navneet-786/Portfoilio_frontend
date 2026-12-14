@@ -129,6 +129,16 @@ const ProjectView = () => {
                     </Button>
                   </a>
                 )}
+                {project.deployed === "No" && (
+                <div className="block cursor-not-allowed">
+                    <Button
+                      disabled
+                      className="w-full h-14 bg-red-600 text-white rounded-2xl font-bold gap-3 shadow-lg shadow-red-500/20 opacity-90 cursor-not-allowed pointer-events-none"
+                    >
+                      <ExternalLink className="w-5 h-5" /> Website Under Maintenance
+                    </Button>
+                  </div>
+                )}
               </div>
 
               <div className="pt-6 border-t border-slate-50 space-y-4">
