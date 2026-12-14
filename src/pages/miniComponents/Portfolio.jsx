@@ -19,7 +19,8 @@ const Portfolio = () => {
           `${import.meta.env.VITE_BACKEND_URL}/api/v1/project/getall`,
           { withCredentials: true }
         );
-        setProjects(data.projects || []);
+        // setProjects(data.projects || []);
+        setProjects([...(data.projects || [])].reverse());
       } catch (error) {
         console.error(error);
       } finally {
@@ -59,37 +60,60 @@ const Portfolio = () => {
       ) : (
         <>
           {/* ===== PROJECT GRID ===== */}
-          <BentoGrid className="max-w-7xl mx-auto ">
-            {(viewAll ? projects : projects.slice(0, 9)).map((project, i) => (
-              <BentoGridItem
-                key={project._id}
-                title={project.title}
+          
+{(viewAll ? projects : projects.slice(0, 9)).map((project, i) => {
+              const isDraft = project.deployed === "No";
 
-                description={
-                  <div className="flex flex-col gap-2">
-                    <p className="line-clamp-2 text-neutral-400 text-sm">
-                      {/* Assuming there is a description or tech stack, otherwise putting placeholder text or using part of title */}
-                      Click to view details about {project.title}.
-                    </p>
-                    <Link to={`/project/${project._id}`} className="flex items-center gap-1 text-cyan-500 text-xs font-bold mt-2">
-                      View Project <ArrowRight className="w-3 h-3" />
-                    </Link>
-                  </div>
-                }
-                header={
-                  <div className="flex flex-1 w-full h-full min-h-[6rem] rounded-xl bg-gradient-to-br from-neutral-200 dark:from-neutral-900 dark:to-neutral-800 to-neutral-100 overflow-hidden ">
-                    {project.projectBanner?.url ? (
-                      <img src={project.projectBanner.url} alt={project.title} className="w-full h-full object-cover group-hover/bento:scale-105 transition duration-200" loading="lazy" />
-                    ) : (
-                      <div className="w-full h-full bg-neutral-800" />
-                    )}
-                  </div>
-                }
-                className={i === 3 || i === 6 ? "md:col-span-2" : ""}
-                onClick={() => { }}
-              />
-            ))}
-          </BentoGrid>
+              return (
+                <BentoGridItem
+                  key={project._id}
+                  title={
+                    <div className="flex items-center justify-between gap-2">
+                      <span>{project.title}</span>
+                      {isDraft && (
+                        <span className="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/40 shrink-0">
+                          Under Progress
+                        </span>
+                      )}
+                    </div>
+                  }
+                  description={
+                    <div className="flex flex-col gap-2">
+                      <p className="line-clamp-2 text-neutral-400 text-sm">
+                        Click to view details about {project.title}.
+                      </p>
+                      <Link
+                        to={`/project/${project._id}`}
+                        className="flex items-center gap-1 text-cyan-500 text-xs font-bold mt-2"
+                      >
+                        View Project <ArrowRight className="w-3 h-3" />
+                      </Link>
+                    </div>
+                  }
+                  header={
+                    <div className="relative flex flex-1 w-full h-full min-h-[6rem] rounded-xl bg-gradient-to-br from-neutral-200 dark:from-neutral-900 dark:to-neutral-800 to-neutral-100 overflow-hidden ">
+                      {isDraft && (
+                        <span className="absolute top-2 right-2 z-10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded-full bg-amber-500 text-black shadow-md">
+                          Under Progress
+                        </span>
+                      )}
+                      {project.projectBanner?.url ? (
+                        <img
+                          src={project.projectBanner.url}
+                          alt={project.title}
+                          className="w-full h-full object-cover group-hover/bento:scale-105 transition duration-200"
+                          loading="lazy"
+                        />
+                      ) : (
+                        <div className="w-full h-full bg-neutral-800" />
+                      )}
+                    </div>
+                  }
+                  className={i === 3 || i === 6 ? "md:col-span-2" : ""}
+                  onClick={() => {}}
+                />
+              );
+            })}
 
           {/* ===== SHOW MORE BUTTON ===== */}
           {projects.length > 9 && (
